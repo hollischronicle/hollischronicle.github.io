@@ -6,46 +6,60 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* Hallmark · checked: 2026-12-10 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 48 (tokens), 63 (dots, arrows), 67 (tracked labels), 24b (4px scale), 26b (states), F3, F16
+ * built: the project · redesign: polish · v2.0.0 */
+:root{
+  --ink:#141414; --ink-2:#1E1D1B; --line-dark:#2E2C28; --line-mid:#3A3833;
+  --paper:#F2EEE6; --cream:#F7F3EC; --sand:#EFE6CF; --muted:#BDB7AB; --faint:#8C877D;
+  --gold:#C9A23F; --gold-deep:#8A6D1E; --burgundy:#7B1E2B; --hist-ink:#2A1A1C;
+  --rule:rgba(128,120,110,.25); --rule-light:rgba(247,243,236,.25);
+  --sans:'IBM Plex Sans KR',system-ui,sans-serif; --serif:'Gowun Batang',serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#141414;color:#F2EEE6;font-family:'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:560px;margin:0 auto;padding:36px 18px 60px}
-.top{text-align:center;margin-bottom:26px}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;scrollbar-color:var(--line-mid) var(--ink);caret-color:var(--gold)}
+::selection{background:var(--gold);color:var(--ink)}
+main{max-width:560px;margin:0 auto;padding:36px 20px 60px}
+.top{text-align:center;margin-bottom:28px}
 .top img{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 12px}
-.top h1{font-size:22px;letter-spacing:.5px}
-.top p{font-size:14px;color:#BDB7AB;margin-top:6px}
-.ig{display:inline-block;margin-top:12px;color:#C9A23F;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid #C9A23F;padding:7px 16px;border-radius:999px}
-.tabs{display:flex;gap:8px;margin:22px 0 16px}
-.tabs button{flex:1 1 0;min-width:0;font:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:10px;border:1.5px solid #3A3833;background:none;color:#BDB7AB;cursor:pointer}
-.tabs button[aria-pressed=true]{background:#F2EEE6;color:#141414;border-color:#F2EEE6}
-.tabs button:focus-visible,.row:focus-visible,.ig:focus-visible{outline:3px solid #C9A23F;outline-offset:2px}
-.ep{border-radius:14px;padding:18px 16px 10px;margin-bottom:14px}
-.ep.s{background:#1E1D1B;border:1px solid #2E2C28}
-.ep.h{background:#F7F3EC;color:#2A1A1C;font-family:'Gowun Batang',serif}
-.ep header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
-.ep .no{font-weight:700;letter-spacing:2px}
-.ep.g{background:#EFE6CF;color:#141414}
-.ep.s .no{color:#C9A23F} .ep.h .no{color:#7B1E2B} .ep.g .no{color:#8A6D1E}
-.ep .dt{opacity:.6}
-.ep h2{font-size:19px;line-height:1.4;margin-bottom:10px}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(128,120,110,.25);text-decoration:none;color:inherit;min-height:44px}
-.tag{font-size:11px;font-weight:700;letter-spacing:1.5px;min-width:52px;opacity:.75}
-.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-html,body{overflow-x:hidden}
-.txt b{font-size:16px} .txt small{font-size:12.5px;opacity:.65}
-.go{font-size:22px;opacity:.5}
-.none{font-size:14px;opacity:.6;padding:8px 0 10px}
-.trip{background:#7B1E2B;color:#F7F3EC;border-radius:14px;padding:18px 16px 8px;margin:26px 0 14px;font-family:'Gowun Batang',serif}
-.trip h2{font-size:19px} .trip p{font-size:13px;opacity:.8;margin:4px 0 6px}
-.trip .row{border-top-color:rgba(247,243,236,.25)}
-.note{font-size:12px;color:#8C877D;line-height:1.6;margin-top:24px;text-align:center}
+.top h1{font-size:22px;text-wrap:balance}
+.top p{font-size:15px;color:var(--muted);margin-top:8px;text-wrap:pretty}
+.ig{display:inline-block;margin-top:12px;color:var(--gold);font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--gold);padding:8px 16px;border-radius:999px}
+.ig:active{background:var(--gold);color:var(--ink)}
+.tabs{display:flex;gap:8px;margin:24px 0 16px}
+.tabs button{flex:1 1 0;min-width:0;font:inherit;font-size:15px;font-weight:700;padding:12px 0;border-radius:12px;border:1.5px solid var(--line-mid);background:none;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tabs button:active{transform:scale(.97)}
+.tabs button:disabled{opacity:.4;cursor:default}
+.tabs button:focus-visible,.row:focus-visible,.ig:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ep{border-radius:16px;padding:20px 16px 8px;margin-bottom:16px}
+.ep.s{background:var(--ink-2);border:1px solid var(--line-dark)}
+.ep.h{background:var(--cream);color:var(--hist-ink);font-family:var(--serif)}
+.ep.g{background:var(--sand);color:var(--ink)}
+.ep header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.ep .no{font-weight:700}
+.ep.s .no{color:var(--gold)} .ep.h .no{color:var(--burgundy)} .ep.g .no{color:var(--gold-deep)}
+.ep .dt{opacity:.6;font-variant-numeric:tabular-nums}
+.ep h2{font-size:19px;line-height:1.4;margin-bottom:12px;text-wrap:balance}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--rule);text-decoration:none;color:inherit;min-height:44px}
+.row:active{opacity:.6}
+.tag{font-size:12px;font-weight:700;min-width:56px;opacity:.75}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.txt b{font-size:16px} .txt small{font-size:13px;opacity:.65}
+.none{font-size:14px;opacity:.6;padding:8px 0 12px}
+.trip{background:var(--burgundy);color:var(--cream);border-radius:16px;padding:20px 16px 8px;margin:28px 0 16px;font-family:var(--serif)}
+.trip h2{font-size:19px;text-wrap:balance} .trip p{font-size:13px;opacity:.8;margin:4px 0 8px}
+.trip .row{border-top-color:var(--rule-light)}
+.note{font-size:12px;color:var(--faint);line-height:1.6;margin-top:24px;text-align:center;text-wrap:pretty}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:no-preference){.row{transition:opacity .15s}.row:hover{opacity:.75}}
+@media (prefers-reduced-motion:no-preference){.row{transition:opacity .15s}.row:hover{opacity:.75}.tabs button{transition:transform .1s}}
 </style></head><body><main>
 <section class="top">
 <img src="profile.png" alt="Hollis Chronicle 로고">
 <h1>HOLLIS CHRONICLE</h1>
 <p>뉴스는 오늘의 역사, 역사는 어제의 뉴스</p>
-<p>경제(월) · 역사(수) · 지리(금), 매주 업데이트됩니다.</p>
+<p>경제는 월요일, 역사는 수요일, 지리는 금요일에 올라와요.</p>
 <a class="ig" href="https://www.instagram.com/hollischronicle/" target="_blank" rel="noopener">인스타그램으로 돌아가기</a>
 </section>
 <p class="note" style="margin:0 0 4px">이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 클룩 링크도 제휴 링크입니다.</p>
@@ -56,36 +70,40 @@ html,body{overflow-x:hidden}
 <button type="button" aria-pressed="false" data-f="지리">지리</button>
 </div>
 <div id="list" aria-live="polite"><article class="ep s" data-pub="2099-12-31T17:00:00+09:00" data-cat="시사">
-<header><span class="no">경제 02</span><span class="dt">2099.12.31</span></header>
-<h2>환율이 오르면 누가 웃고 누가 울까?</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep h" data-pub="2026-12-16T17:00:00+09:00" data-cat="역사">
-<header><span class="no">역사 03</span><span class="dt">2026.12.16</span></header>
+<header><span class="no">경제 04</span><span class="dt">2099.12.31</span></header>
+<h2>환율이 오르면 누가 웃고 누가 울까?</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep g" data-pub="2026-12-11T16:47:00+09:00" data-cat="지리">
+<header><span class="no">지리 03</span><span class="dt">2026.12.11</span></header>
+<h2>바다가 없는데 해군이 있다고? 볼리비아</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep h" data-pub="2026-12-11T16:46:00+09:00" data-cat="역사">
+<header><span class="no">역사 03</span><span class="dt">2026.12.11</span></header>
 <h2>새로 지었는데 세계유산? 바르샤바 구시가지</h2><a class="row" href="https://link.coupang.com/a/jjgBoXzrRk" target="_blank" rel="noopener sponsored">
-<span class="tag">BOOK</span><span class="txt"><b>폴란드 역사</b><small>와타나베 가츠요시 지음 · 서민교·정애영 옮김 · AK커뮤니케이션즈 · 2024</small></span><span class="go">›</span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Powstania%20Warszawskiego%2C%20Warszawa" target="_blank" rel="noopener">
-<span class="tag">VISIT</span><span class="txt"><b>바르샤바 봉기 박물관</b><small>폴란드 바르샤바</small></span><span class="go">›</span></a></article><article class="ep g" data-pub="2026-12-11T17:02:00+09:00" data-cat="지리">
-<header><span class="no">지리 02</span><span class="dt">2026.12.11</span></header>
-<h2>폴란드 평원</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep h" data-pub="2026-12-11T17:01:00+09:00" data-cat="역사">
-<header><span class="no">역사 02</span><span class="dt">2026.12.11</span></header>
-<h2>지도에서 사라진 나라: 폴란드 분할</h2><a class="row" href="https://link.coupang.com/a/jjgTCQiBsy" target="_blank" rel="noopener sponsored">
-<span class="tag">BOOK</span><span class="txt"><b>마리 퀴리</b><small>에브 퀴리 지음 · 안응렬 옮김 · 동서문화사 · 2022</small></span><span class="go">›</span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Marii%20Sk%C5%82odowskiej-Curie%2C%20Freta%2016%2C%20Warszawa" target="_blank" rel="noopener">
-<span class="tag">VISIT</span><span class="txt"><b>마리 스크워도프스카-퀴리 박물관</b><small>폴란드 바르샤바 신시가지</small></span><span class="go">›</span></a></article><article class="ep s" data-pub="2026-12-11T17:00:00+09:00" data-cat="시사">
+<span class="tag">책</span><span class="txt"><b>폴란드 역사</b><small>와타나베 가츠요시 지음, 서민교·정애영 옮김, AK커뮤니케이션즈, 2024</small></span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Powstania%20Warszawskiego%2C%20Warszawa" target="_blank" rel="noopener">
+<span class="tag">방문</span><span class="txt"><b>바르샤바 봉기 박물관</b><small>폴란드 바르샤바</small></span></a></article><article class="ep s" data-pub="2026-12-11T16:45:00+09:00" data-cat="시사">
 <header><span class="no">경제 03</span><span class="dt">2026.12.11</span></header>
-<h2>바다가 뜨거워지면 커피값이 오른다?</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep g" data-pub="2026-12-09T16:47:00+09:00" data-cat="지리">
+<h2>바다가 뜨거워지면 커피값이 오른다?</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep g" data-pub="2026-12-10T16:47:00+09:00" data-cat="지리">
+<header><span class="no">지리 02</span><span class="dt">2026.12.10</span></header>
+<h2>벽이 없는 나라, 폴란드</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep h" data-pub="2026-12-10T16:46:00+09:00" data-cat="역사">
+<header><span class="no">역사 02</span><span class="dt">2026.12.10</span></header>
+<h2>지도에서 사라진 나라: 폴란드 분할</h2><a class="row" href="https://link.coupang.com/a/jjgTCQiBsy" target="_blank" rel="noopener sponsored">
+<span class="tag">책</span><span class="txt"><b>마리 퀴리</b><small>에브 퀴리 지음, 안응렬 옮김, 동서문화사, 2022</small></span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Marii%20Sk%C5%82odowskiej-Curie%2C%20Freta%2016%2C%20Warszawa" target="_blank" rel="noopener">
+<span class="tag">방문</span><span class="txt"><b>마리 스크워도프스카-퀴리 박물관</b><small>폴란드 바르샤바 신시가지</small></span></a></article><article class="ep s" data-pub="2026-12-10T16:45:00+09:00" data-cat="시사">
+<header><span class="no">경제 02</span><span class="dt">2026.12.10</span></header>
+<h2>인코텀즈: 물건값엔 어디까지 들어 있을까?</h2><p class="none">이번 편은 링크 없이 카드로만 정리했어요.</p></article><article class="ep g" data-pub="2026-12-09T16:47:00+09:00" data-cat="지리">
 <header><span class="no">지리 01</span><span class="dt">2026.12.09</span></header>
 <h2>세계 기름길의 세 개의 목</h2><a class="row" href="https://www.instagram.com/p/DguE1ytDsgP/" target="_blank" rel="noopener">
-<span class="tag">POST</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>지리 01편</small></span><span class="go">›</span></a></article><article class="ep h" data-pub="2026-12-09T16:46:00+09:00" data-cat="역사">
+<span class="tag">카드</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>지리 01편</small></span></a></article><article class="ep h" data-pub="2026-12-09T16:46:00+09:00" data-cat="역사">
 <header><span class="no">역사 01</span><span class="dt">2026.12.09</span></header>
 <h2>500년 동안 왕의 도시였던 크라쿠프</h2><a class="row" href="https://www.instagram.com/p/DguEm1rDplj/" target="_blank" rel="noopener">
-<span class="tag">POST</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>역사 01편</small></span><span class="go">›</span></a><a class="row" href="https://link.coupang.com/a/jjgvGYDQS4" target="_blank" rel="noopener sponsored">
-<span class="tag">BOOK</span><span class="txt"><b>판타스틱 폴란드</b><small>이경렬 지음 · 지식을만드는지식 · 2023</small></span><span class="go">›</span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Wawel%20Royal%20Castle%2C%20Krak%C3%B3w" target="_blank" rel="noopener">
-<span class="tag">VISIT</span><span class="txt"><b>바벨 성과 대성당</b><small>폴란드 크라쿠프</small></span><span class="go">›</span></a><a class="row" href="https://www.klook.com/ko/activity/225440-krakow-wieliczka-salt-mine-half-day-guided-tour/?aid=147070" target="_blank" rel="noopener sponsored">
-<span class="tag">TOUR</span><span class="txt"><b>비엘리치카 소금광산 반나절 투어</b><small>클룩에서 예약하기</small></span><span class="go">›</span></a></article><article class="ep s" data-pub="2026-12-09T16:45:00+09:00" data-cat="시사">
+<span class="tag">카드</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>역사 01편</small></span></a><a class="row" href="https://link.coupang.com/a/jjgvGYDQS4" target="_blank" rel="noopener sponsored">
+<span class="tag">책</span><span class="txt"><b>판타스틱 폴란드</b><small>이경렬 지음, 지식을만드는지식, 2023</small></span></a><a class="row" href="https://www.google.com/maps/search/?api=1&query=Wawel%20Royal%20Castle%2C%20Krak%C3%B3w" target="_blank" rel="noopener">
+<span class="tag">방문</span><span class="txt"><b>바벨 성과 대성당</b><small>폴란드 크라쿠프</small></span></a><a class="row" href="https://www.klook.com/ko/activity/225440-krakow-wieliczka-salt-mine-half-day-guided-tour/?aid=147070" target="_blank" rel="noopener sponsored">
+<span class="tag">투어</span><span class="txt"><b>비엘리치카 소금광산 반나절 투어</b><small>클룩에서 예약하기</small></span></a></article><article class="ep s" data-pub="2026-12-09T16:45:00+09:00" data-cat="시사">
 <header><span class="no">경제 01</span><span class="dt">2026.12.09</span></header>
 <h2>관세, 대체 누가 내는 걸까?</h2><a class="row" href="https://www.instagram.com/p/DguEXYdESJY/" target="_blank" rel="noopener">
-<span class="tag">POST</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>경제 01편</small></span><span class="go">›</span></a></article></div>
+<span class="tag">카드</span><span class="txt"><b>인스타그램에서 카드 보기</b><small>경제 01편</small></span></a></article></div>
 <section class="trip" id="trip"><h2>폴란드 여행 지도</h2><p>시즌에 나온 장소를 차례로 모아 둡니다. 누르면 구글 지도가 열려요.</p><a class="row" data-pub="2026-12-09T16:46:00+09:00" href="https://www.google.com/maps/search/?api=1&query=Wawel%20Royal%20Castle%2C%20Krak%C3%B3w" target="_blank" rel="noopener">
-<span class="tag">역사 01</span><span class="txt"><b>바벨 성과 대성당</b><small>Kraków</small></span><span class="go">›</span></a><a class="row" data-pub="2026-12-11T17:01:00+09:00" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Marii%20Sk%C5%82odowskiej-Curie%2C%20Freta%2016%2C%20Warszawa" target="_blank" rel="noopener">
-<span class="tag">역사 02</span><span class="txt"><b>마리 스크워도프스카-퀴리 박물관</b><small>Warszawa</small></span><span class="go">›</span></a><a class="row" data-pub="2026-12-16T17:00:00+09:00" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Powstania%20Warszawskiego%2C%20Warszawa" target="_blank" rel="noopener">
-<span class="tag">역사 03</span><span class="txt"><b>바르샤바 봉기 박물관</b><small>Warszawa</small></span><span class="go">›</span></a></section>
+<span class="tag">역사 01</span><span class="txt"><b>바벨 성과 대성당</b><small>Kraków</small></span></a><a class="row" data-pub="2026-12-10T16:46:00+09:00" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Marii%20Sk%C5%82odowskiej-Curie%2C%20Freta%2016%2C%20Warszawa" target="_blank" rel="noopener">
+<span class="tag">역사 02</span><span class="txt"><b>마리 스크워도프스카-퀴리 박물관</b><small>Warszawa</small></span></a><a class="row" data-pub="2026-12-11T16:46:00+09:00" href="https://www.google.com/maps/search/?api=1&query=Muzeum%20Powstania%20Warszawskiego%2C%20Warszawa" target="_blank" rel="noopener">
+<span class="tag">역사 03</span><span class="txt"><b>바르샤바 봉기 박물관</b><small>Warszawa</small></span></a></section>
 <p class="note">ⓒ Hollis Chronicle · 카드에 쓴 그림·사진의 출처와 라이선스는 각 편 마지막 장에 적어 두었어요.</p>
 </main>
 <script>
