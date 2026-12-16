@@ -18,7 +18,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
 
 <h2>2. 업로드 도구가 쓰는 정보</h2>
 <ul>
-<li>운영자 본인의 유튜브 채널에 대한 OAuth 인증 토큰(구글이 발급) — 운영자의 컴퓨터에만 저장되며 외부로 보내지 않습니다.</li>
+<li>운영자 본인의 유튜브 채널에 대한 OAuth 인증 토큰(구글이 발급) — 운영자의 컴퓨터와, 업로드를 실행하는 운영자 비공개 GitHub 저장소의 암호화된 비밀값(GitHub Actions Secrets)에만 저장되며 그 밖으로 보내지 않습니다.</li>
 <li>운영자가 만든 영상 파일과 제목·설명·공개 예약 시각 — 운영자 채널에 업로드하는 데에만 씁니다.</li>
 <li>운영자 채널의 공개 영상 목록·통계(조회수 등) — 운영자가 게시 현황을 확인하는 데에만 씁니다.</li>
 </ul>
@@ -30,7 +30,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
 
 <h2>4. 보관·공유·삭제</h2>
 <ul>
-<li>인증 토큰과 업로드 기록은 운영자 컴퓨터와 운영자 개인 구글 드라이브에만 보관하며 제3자에게 팔거나 공유하지 않습니다.</li>
+<li>인증 토큰과 업로드 기록은 운영자 컴퓨터, 운영자 비공개 GitHub 저장소, 운영자 개인 구글 드라이브에만 보관하며 제3자에게 팔거나 공유하지 않습니다.</li>
 <li>언제든 <a href="https://myaccount.google.com/permissions">구글 계정 보안 설정 → 서드파티 앱 액세스</a>에서 업로드 도구의 접근 권한을 철회할 수 있고, 철회하면 토큰은 더 이상 작동하지 않습니다. 운영자는 철회와 함께 저장된 토큰 파일을 삭제합니다.</li>
 </ul>
 
@@ -48,7 +48,7 @@ hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
 The channel owner uses a self-built upload tool (the “Tool”) to upload and schedule content to the owner’s own accounts. The Tool uses the <b>YouTube API Services</b>.</p>
 <h2>2. Information the Tool uses</h2>
 <ul>
-<li>An OAuth token for the owner’s own YouTube channel, issued by Google and stored only on the owner’s computer.</li>
+<li>An OAuth token for the owner’s own YouTube channel, issued by Google and stored only on the owner’s computer and as an encrypted secret (GitHub Actions Secrets) in the owner’s private GitHub repository that runs the uploads.</li>
 <li>Video files, titles, descriptions and scheduled publish times created by the owner, used only to upload to the owner’s channel.</li>
 <li>Public video list and statistics of the owner’s channel, used only by the owner to review publishing status.</li>
 </ul>
@@ -57,7 +57,7 @@ The channel owner uses a self-built upload tool (the “Tool”) to upload and s
 <p>This is a static page served by GitHub Pages. It has no accounts, cookies or analytics and collects no visitor data. Some links are affiliate links (Coupang Partners, Klook); their own privacy policies apply after you leave this site.</p>
 <h2>4. Storage, sharing and deletion</h2>
 <ul>
-<li>Tokens and upload records are kept only on the owner’s computer and the owner’s personal Google Drive, and are never sold or shared with third parties.</li>
+<li>Tokens and upload records are kept only on the owner’s computer, the owner’s private GitHub repository and the owner’s personal Google Drive, and are never sold or shared with third parties.</li>
 <li>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">Google Account → Third-party access</a>; the owner deletes stored tokens upon revocation.</li>
 </ul>
 <h2>5. YouTube and Google</h2>
